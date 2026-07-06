@@ -17,8 +17,21 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
+  // Payload size validation
+  const contentLength = Number(
+    req.headers.get("content-length") || "0"
+  );
+
+  if (contentLength > 1024) {
+    return Response.json(
+      { error: "Payload Too Large" },
+      { status: 413 }
+    );
+  }
+
   const body = await req.json();
 
+  // Message validation
   if (!body.message) {
     return Response.json(
       { error: "Message is required" },
@@ -26,6 +39,7 @@ export async function POST(req: Request) {
     );
   }
 
+  // Store in database
   await sql`
     INSERT INTO logs (message)
     VALUES (${body.message})
