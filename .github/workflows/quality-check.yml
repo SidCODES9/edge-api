@@ -3,7 +3,6 @@ name: Quality Check
 on:
   push:
     branches:
-      - main
       - "**"
 
   pull_request:
@@ -13,6 +12,11 @@ on:
 jobs:
   quality-check:
     runs-on: ubuntu-latest
+
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      UPSTASH_REDIS_REST_URL: ${{ secrets.UPSTASH_REDIS_REST_URL }}
+      UPSTASH_REDIS_REST_TOKEN: ${{ secrets.UPSTASH_REDIS_REST_TOKEN }}
 
     steps:
       - name: Checkout Repository
