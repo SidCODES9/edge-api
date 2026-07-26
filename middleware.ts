@@ -58,11 +58,11 @@ export async function middleware(request: NextRequest) {
     );
 
     return response;
-  } catch (error: any) {
+  } catch (error: unknown) {
     return NextResponse.json(
       {
         error: "Internal Middleware Error",
-        message: error?.message || String(error),
+        message: error instanceof Error ? error.message : String(error),
       },
       { status: 500 }
     );
